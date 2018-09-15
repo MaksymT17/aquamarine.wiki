@@ -24,5 +24,8 @@ Firstly will be selected optimal count of threads available, because every type 
 available for maintaining process and services launched under operation system. Rough percent of maximum load of CPU is near to 70%. If target CPU will support only 1 thread, then, no way - will be used this one thread. COnsidering this points - better to use 
 CPU for this library with multi-threading because its really has make impact on calculation time.
 
+_On image below shown example for start positions for check for first and second threads, in case if optimal threads count will be equal 2:_
+
+![dfxfd](https://github.com/MaksymT17/aquamarine/blob/master/inputs/wiki_threaded_bfs.jpg)
 ### Pixel step:
 Means that user can define how frequently checks on the image have to be done, to check with some interval. Especially in high resolution pictures there is no need to check every pixel, because in generally the result of such search will be the same. But checks without step will be slower. Only one requirement: step should be able  to detect smallest objects.
