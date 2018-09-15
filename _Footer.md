@@ -1,0 +1,1 @@
+[Configuration parameters](https://github.com/MaksymT17/aquamarine/wiki/Configuration-parameters)
