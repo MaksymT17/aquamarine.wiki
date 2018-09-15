@@ -1,0 +1,27 @@
+# Parameters
+Explanation of main parameters which user can modify/adjust for different purposes.
+
+## Affinity Threshold
+Represents definitions of changed color. Every pixel information stored in 24 bits:  R, G, B channels respectively. 1 byte per channels, that means max change per channel can be in range 0-255, and maximum total difference can be 765, 
+so possible range 0-765. After few tests with real images made in day light optimal value for this parameter is around 200. But it will change depending to light conditions, especially in night light, or for specified modes in camera which provides images.
+
+## Minimum Pixels In Object 
+Shows numbers of pixels for every particular object, in other words its define how many pixels connected will mean that its potential object. This parameter depends to resolution. If camera will change resolution in runtime this parameter should be 
+adjusted respectively. Because on a bigger resolution the same object will take more pixels as well.
+
+## Pixel Step
+This parameter will define how frequently pixel check will be done. For optimization purposes no need to check all pixels - it will load CPU to much. Requirement: this value of pixel step should be able to detect at list one pixel in smallest possible object.
+
+## Calculation Time Limit
+In case if calculation have to be done in time for using results in other components, programs, services - nice to have maximum duration limit of calculation. If calculation can not be provided in time user should be notified about this problem, and calculation 
+can be started on next image. At the same time user should react on this and adjust input parameters, or check camera stability and related environment. In case of vibrations results will be distorted, because existing objects will be marked as changes, but 
+actually it will be the same objects on base image just sliding in different directions. No needs to check such noise external tool require result in time. If calculation limit will be exceeded, calculation will be terminated related message will be shown to user, 
+and program will be able to do next comparison.
+
+In up-to-date systems all CPU supports multi-threading and it make possible to do calculation fast. In tests with 3-5 objects on full HD(1980x1080) and QHD(2560x1440) resolutions program in release version able to provide results with all stack of calls(reading images files, 
+data extraction, search objects) will take around 100ms(8 threads CPU). That means library able to provide results few times per second.
+
+Value should be set in seconds, in case if it less than 1 second, for example 500ms value will 0.5.
+
+## Idle Limit
+In case if changes not found in current attempt user can define idle time, to avoid not needed calculation all time. During this time will not do any calculation and CPU will be not loaded. It will reduce power consumption. Value should be set in seconds.
