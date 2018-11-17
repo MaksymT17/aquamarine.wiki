@@ -3,7 +3,7 @@
 
 # Basic information
 
-Current library able to make comparison of images. Based on 2 pictures made in the same position and similar conditions library will take data of pixels via reading file as matrix of RGB values and provide difference results. 
+Current library able to make comparison of images. Based on 2 pictures made in the same position and similar conditions. Library will take data of pixels via reading file as matrix of RGB values and provide difference results. 
 This results are representation of pixels changes, and if this changed pixels are connected there is a chance that this changes are related to the one object. 
 
 Part of this changes can be skipped to avoid [image 'noise'](https://en.wikipedia.org/wiki/Image_noise), which happens 
