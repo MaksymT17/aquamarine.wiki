@@ -7,12 +7,11 @@ Current library able to make comparison of images. Based on 2 pictures made in t
 This results are representation of pixels changes, and if this changed pixels are connected there is a chance that this changes are related to the one object. 
 
 Part of this changes can be skipped to avoid [image 'noise'](https://en.wikipedia.org/wiki/Image_noise), which happens 
-normally if lighting conditions changed(for example sun is shinning with different brightness level, and objects under this light also can change color, but these are the same objects). As result this library should take care about 
-avoiding of results with such color changes which related to not changed objects. For resolving this, added set of parameters which user are able to change and comparison will be adjusted. For example 'affinity threshold' - to 
-make definitions what is a color change, when user can define what maximum level of changed color is a noise, and otherwise - bigger value means potential object. 'Minimum pixels in object' - defines how many pixels should be connect to determine that its object, if less - in output results  such change will be ignored in results
+normally if lighting conditions changed(for example sun is shinning with different brightness level, and objects under this light also can change color, but these are the same objects). Taking it into account, this library should take care about 
+ignoring of pixels with such color changes which related to not changed or moved objects. For resolving this, added set of parameters which user able to change and comparison will be adjusted regarding to particular circumstances. For example, parameter '_affinity threshold_' - to make definition about what is a color change, when user can set vakue of maximum level of changed color is a noise in simple words it is kind of sensitivity value to color change, if value will be bigger for every checked pixel it will mean pixel change found. '_Minimum pixels in object_' - defines how many pixels should be connected to each other to determine that its object, if less - in output results such object will be skipped.
 
-Movement its also kind of object changes, but with some pattern, and this pattern should be checked on some collection of images. For example if positions of changed objects found, in next checks for 3 images this change will 
-be present with direction pattern(left, right etc.). By this way can be confirmed if movement found or not.
+Movement its also kind of object changes, but with some pattern, and this pattern should be checked on some collection of images. For example if positions of changed objects found, in next checks for 3 images this change will be present with direction pattern(left, right etc.). By this approach can be confirmed if movement found or not. For optimization purposes class implemented for movement detection checking only area of previously found objects and tracking how they behaving during period of time.
+
 
 # Algorithms
 
