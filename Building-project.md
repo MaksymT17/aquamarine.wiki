@@ -1,9 +1,10 @@
 ## How to build project
 
 Project building process based on [Cmake](https://en.wikipedia.org/wiki/CMake). Required C++ compiler with C++14 standard.
-On current stage result of build will be executable file with sample of comparison. Executable file will be created regarding to platform at which it was started. For building added script 'build.sh', which start building procedures under linux environment. 
+On current stage result of build will be executable file with sample of comparison. After compilation and linking will be created executable file, as project based on CMakeLists file, it can easily imported by IDE under Linux/Windows. 
 
-Result of execution script will be stored in 'build/' folder. In case if needed rebuild and start executable file there was added 'run.sh' - it will remove existing build files and start whole procedures again and if compilation/linking will be successfull will be launched executable file, in console output will be visible information about opening files, analyzing etc. During execution will be created log file with general information and timestamps - which can be also used for understanding waht was done recently with executable. 
+### Linux builds
+For building added bash-script 'build.sh', which start building procedures under linux environment. After build complete executable can be launched via 'run.sh' where in console output will be printed result of comparison, other information can be found at log file. Script - 'rebuild_start.sh' will do as both 'build.sh' & 'run.sh'. Result of script execution will be stored in 'build/' folder. During execution will be created log file with general information and timestamps - which can be also used for understanding waht was done recently with executable. 
 
 Build also possible for Android platform, all what needed - Android Ndk, after setting proper ndk-build environment and existing project make files it can be done. It was not tested, as Android platform is not a main focus. 
 
