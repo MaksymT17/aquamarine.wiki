@@ -6,7 +6,7 @@ On current stage result of build will be executable file with sample of comparis
 ### Linux builds
 For building added bash-script 'build.sh', which start building procedures under linux environment. After build complete executable can be launched via 'run.sh' where in console output will be printed result of comparison, other information can be found at log file. Script - 'rebuild_start.sh' will do as both 'build.sh' & 'run.sh'. Result of script execution will be stored in 'build/' folder. During execution will be created log file with general information and timestamps - which can be also used for understanding waht was done recently with executable. 
 
-Build also possible for Android platform, all what needed - Android Ndk, after setting proper ndk-build environment and existing project make files it can be done. It was not tested, as Android platform is not a main focus. 
+Build also possible for Android platform. But to make it as real solution - can be used as library C++ or ported to Java, then custom Android application can use this functionality for calculations based on images provided by built in camera or other connected devices. it has not been tested.
 
 ## How to build unit tests
 Unit tests created as separate subproject which use required sources from Aquamarine sources defined in separate cmake file. As for main project for linux platform was added script for building and execution of UTs. 
