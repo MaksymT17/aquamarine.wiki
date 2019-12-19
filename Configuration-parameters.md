@@ -21,3 +21,6 @@ Value should be set in seconds, in case if it less than 1 second, for example 50
 
 ## Idle Limit
 In case if changes not found in current attempt user can define idle time, to avoid not needed calculation all time. During this time current library will not do any calculation and CPU will be not loaded, just waiting defined idle time, and then check will be started. It will reduce power consumption and not needed load of resources. Value should be set in seconds.
+
+## Threads Multiplier
+Floating number which represents multiplier of threads per each CPU core. Can improve image processing speed depending on CPU specification. Warning: In other hand, wrong value(too big or too long) can make calculation slower then default value. In case if value set to 1.0 that will means to use 1 thread per core, where core count defined per each type of CPU. Depending on complexity of processed images, value of this multiplier can be adjusted, but it is not easy to predict optimal value for all possible circumstances. Frequent processing with 100% CPU load can produce increase CPU temperature and possible overheat, which usually make negative impact.
